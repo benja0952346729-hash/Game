@@ -103,13 +103,14 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);min-
 }
 
 /* Bet box left div */
-background: linear-gradient(145deg, #0d1018, #090c16);
-border: 1px solid rgba(240,192,64,.25);
-border-radius: 18px;
-padding: 14px 16px;
-position: relative;
-overflow: hidden;
-box-shadow: 0 0 30px rgba(240,192,64,.06), inset 0 1px 0 rgba(255,255,255,.04);
+.bet-box {
+  background: linear-gradient(145deg, #0d1018, #090c16);
+  border: 1px solid rgba(240,192,64,.25);
+  border-radius: 18px;
+  padding: 14px 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(240,192,64,.06), inset 0 1px 0 rgba(255,255,255,.04);
 }
 .bet-box::after{
   content:'';position:absolute;inset:0;
@@ -2129,7 +2130,7 @@ window.closeWelcome = function(){
 </div>
 
 <script type="module">
-const SERVER = 'https://admin-panel-production-b31a.up.railway.app';
+const SERVER = 'https://admin-panel-0cmo.onrender.com';
 
 // ── NETWORK STATUS ──
 // Network status check
@@ -2920,7 +2921,7 @@ window.confirmCard = async () => {
   if(gameStarted){ showToast('🔒 Game ጀምሯል!'); return; }
 
   try {
-    const res = await fetch('https://admin-panel-production-b31a.up.railway.app/confirm-card', {
+    const res = await fetch('https://admin-panel-0cmo.onrender.com/confirm-card', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({ userId, cardId: selectedCard })
@@ -3929,7 +3930,7 @@ amounts.forEach((a,i)=>{
     <div style="font-family:\'Bebas Neue\',sans-serif;font-size:1.8rem;line-height:1;color:${isHot?'#f0c040':'#ccd0e0'};${isHot?'text-shadow:0 0 12px rgba(240,192,64,.4);':''}">${a}</div>
     <div style="font-size:0.55rem;color:#3a4868;letter-spacing:1px;margin-top:3px;">ብር</div>
   `;
-b.onclick=()=>openPayModal(a);
+b.onclick=()=>window.openPayModal(a);
   depGrid.appendChild(b);
 });
 </script>
@@ -4035,7 +4036,7 @@ b.onclick=()=>openPayModal(a);
       return;
     }
     // Players count
-const SERVER = 'https://admin-panel-production-b31a.up.railway.app';
+const SERVER = 'https://admin-panel-0cmo.onrender.com';
 fetch(SERVER + '/game-state').then(r => r.json()).then(d => {
   const data = d.confirmedNumbers || {};
   const count = new Set(Object.values(data)).size;
