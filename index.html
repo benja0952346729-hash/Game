@@ -2130,7 +2130,7 @@ window.closeWelcome = function(){
 </div>
 
 <script type="module">
-const SERVER = 'https://admin-panel-0cmo.onrender.com';
+const SERVER = 'https://bingo-bingo-bingo.onrender.com';
 
 // ── NETWORK STATUS ──
 // Network status check
@@ -2921,7 +2921,7 @@ window.confirmCard = async () => {
   if(gameStarted){ showToast('🔒 Game ጀምሯል!'); return; }
 
   try {
-    const res = await fetch('https://admin-panel-0cmo.onrender.com/confirm-card', {
+    const res = await fetch(SERVER + '/confirm-card', {
       method: 'POST',
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify({ userId, cardId: selectedCard })
@@ -4036,7 +4036,7 @@ b.onclick=()=>window.openPayModal(a);
       return;
     }
     // Players count
-const SERVER = 'https://admin-panel-0cmo.onrender.com';
+const SERVER = 'https://bingo-bingo-bingo.onrender.com';
 fetch(SERVER + '/game-state').then(r => r.json()).then(d => {
   const data = d.confirmedNumbers || {};
   const count = new Set(Object.values(data)).size;
@@ -4263,4 +4263,4 @@ if(data.ok){
 };
 </script>
 </body>
-  </html>
+          </html>
