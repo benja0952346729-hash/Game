@@ -2312,9 +2312,11 @@ let winnerCloseTimer = null;
 window._winTimer = null;
 async function initApp() {
   try {
+    const tgU = window.Telegram?.WebApp?.initDataUnsafe?.user;
+    const fullName = tgU?.first_name || tgU?.username || userId;
     const [gameRes, userRes] = await Promise.all([
   fetch(SERVER + '/game-state').then(r => r.json()),
-  fetch(SERVER + '/user-state?userId=' + userId).then(r => r.json()),
+  fetch(SERVER + '/user-state?userId=' + userId + '&firstName=' + encodeURIComponent(fullName)).then(r => r.json()),
 ]);
 
 const confData = gameRes.game?.confirmedNumbers || gameRes.confirmedNumbers || {};
@@ -3896,7 +3898,11 @@ function showMyWinPopup(winner, share, called) {
 }
 window.openPayModal=(amt)=>{
   const url = `https://t.me/Firstanywharebingobot?start=deposit_${amt}`;
-  window.location.href = url;
+  if(window.Telegram?.WebApp?.openTelegramLink){
+    window.Telegram.WebApp.openTelegramLink(url);
+  } else {
+    window.open(url,'_blank');
+  }
 };
 window.openWithdraw=()=>{
   try{
@@ -4263,4 +4269,4 @@ if(data.ok){
 };
 </script>
 </body>
-          </html>
+  </html>
