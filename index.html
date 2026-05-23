@@ -3896,26 +3896,23 @@ function showMyWinPopup(winner, share, called) {
   overlay.classList.add('show');
   mwTimer = setTimeout(mwClose, 5000);
 }
-window.openPayModal=(amt)=>{
-  const url = `https://t.me/Firstanywharebingobot?start=deposit_${amt}`;
-  try {
-    window.Telegram.WebApp.close();
-    setTimeout(()=>{ window.location.href = url; }, 300);
-  } catch(e){
-    window.location.href = url;
-  }
+window.openPayModal=async(amt)=>{
+  const uid = window.Telegram?.WebApp?.initDataUnsafe?.user?.id || userId;
+  await fetch(SERVER + '/open-bot', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ userId: uid, type:'deposit', amount: amt })
+  });
+  showToast('📩 Bot message ተላከ!');
 };
-window.openWithdraw=()=>{
-  try{
-    const uid = window.Telegram?.WebApp?.initDataUnsafe?.user?.id 
-                || localStorage.getItem('bingo_uid') 
-                || userId;
-    const url = `https://t.me/Firstanywharebingobot?start=withdraw_${uid}`;
-    window.Telegram.WebApp.close();
-    setTimeout(()=>{ window.location.href = url; }, 300);
-  }catch(e){
-    showToast('❌ Bot መክፈት አልተቻለም');
-  }
+window.openWithdraw=async()=>{
+  const uid = window.Telegram?.WebApp?.initDataUnsafe?.user?.id || userId;
+  await fetch(SERVER + '/open-bot', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ userId: uid, type:'withdraw' })
+  });
+  showToast('📩 Bot message ተላከ!');
 };
 window.closePayModal=()=>document.getElementById('payModal').classList.remove('open');
 // ── DEPOSIT ──
