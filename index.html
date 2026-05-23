@@ -3898,21 +3898,22 @@ function showMyWinPopup(winner, share, called) {
 }
 window.openPayModal=async(amt)=>{
   const uid = window.Telegram?.WebApp?.initDataUnsafe?.user?.id || userId;
-  await fetch(SERVER + '/open-bot', {
+  fetch(SERVER + '/open-bot', {
     method:'POST',
     headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ userId: uid, type:'deposit', amount: amt })
   });
-  showToast('📩 Bot message ተላከ!');
+  setTimeout(()=>{ window.Telegram?.WebApp?.close(); }, 500);
 };
+
 window.openWithdraw=async()=>{
   const uid = window.Telegram?.WebApp?.initDataUnsafe?.user?.id || userId;
-  await fetch(SERVER + '/open-bot', {
+  fetch(SERVER + '/open-bot', {
     method:'POST',
     headers:{'Content-Type':'application/json'},
     body: JSON.stringify({ userId: uid, type:'withdraw' })
   });
-  showToast('📩 Bot message ተላከ!');
+  setTimeout(()=>{ window.Telegram?.WebApp?.close(); }, 500);
 };
 window.closePayModal=()=>document.getElementById('payModal').classList.remove('open');
 // ── DEPOSIT ──
@@ -4266,4 +4267,4 @@ if(data.ok){
 };
 </script>
 </body>
-  </html>
+                                       </html>
